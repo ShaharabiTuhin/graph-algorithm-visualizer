@@ -39,6 +39,8 @@ list: you draw it, you pick a start node, you press Play.
 
 ## Quick start — web version (recommended)
 
+Try the [live visualizer](https://shaharabituhin.github.io/graph-algorithm-visualizer/).
+
 Open `web/index.html` in any browser. That is the whole install:
 no server, no build step, no dependencies. It works offline, and it
 looks identical on macOS, Windows and Linux because the browser, not
