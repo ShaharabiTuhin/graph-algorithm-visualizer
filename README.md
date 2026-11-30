@@ -153,3 +153,4 @@ with pytest · JSON serialisation · event-driven programming
 
 *Part of a six-project portfolio series, each project in a different
 stack and a different visual identity.*
+# graph-algorithm-visualizer
