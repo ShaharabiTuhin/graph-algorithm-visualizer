@@ -1,0 +1,105 @@
+/* Graph Visualizer - chalkboard theme.
+   Deliberately unlike the other projects in this series: a dark
+   classroom board, chalk-white text, neon node colours. Hand-written
+   CSS, no framework - the layout is a simple flex row of three
+   fixed-width columns, so nothing can overlap or vanish. */
+
+:root {
+  --board: #12262b;
+  --panel: #0d1b1f;
+  --edge: #234046;
+  --text: #e8f1f2;
+  --dim: #8fb0b5;
+  --accent: #ffd166;
+  --ink: #10181a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--panel);
+  color: var(--text);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.layout {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.panel { width: 180px; flex: none; }
+.panel.right { width: 300px; }
+.centre { flex: none; }
+
+h1 { font-size: 21px; margin: 2px 0 4px; }
+h2 {
+  font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--dim); margin: 18px 0 8px;
+}
+h2.accent { color: var(--accent); font-size: 13px; }
+.tagline { color: var(--dim); font-size: 12px; margin: 0 0 4px; }
+
+button {
+  display: block; width: 100%;
+  background: var(--edge); color: var(--text);
+  border: none; border-radius: 5px;
+  padding: 7px 10px; margin: 0 0 6px;
+  font-size: 13px; text-align: left; cursor: pointer;
+}
+button:hover { background: #2c525a; }
+button.active, button.primary { background: var(--accent); color: var(--ink); font-weight: bold; }
+
+.playback button { width: auto; display: inline-block; margin: 0 3px; }
+.tools button.active { background: var(--accent); color: var(--ink); font-weight: bold; }
+
+canvas {
+  background: var(--board);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  display: block;
+  touch-action: none;
+}
+
+.playback {
+  margin-top: 10px; display: flex; align-items: center; gap: 6px;
+  font-size: 13px; flex-wrap: wrap;
+}
+.playback .dim, .dim { color: var(--dim); }
+.playback input[type="range"] { width: 90px; accent-color: var(--accent); }
+.playback input[type="radio"] { accent-color: var(--accent); }
+
+.mono { font-family: "Courier New", monospace; font-size: 13px; margin: 0; }
+
+.log {
+  background: var(--board); border: 1px solid var(--edge); border-radius: 4px;
+  padding: 10px; height: 250px; overflow-y: auto;
+  font-size: 12.5px; line-height: 1.5;
+}
+.log p { margin: 0 0 10px; }
+
+.legend { margin-top: 14px; font-size: 12.5px; }
+.legend p { margin: 3px 0; }
+.dot {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  margin-right: 7px; vertical-align: -1px;
+}
+.dot.current { background: #ef8354; }
+.dot.frontier-dot { background: var(--accent); }
+.dot.visited-dot { background: #43aa8b; }
+.dot.start-dot { background: transparent; border: 2px solid #f9c74f; }
+
+.status {
+  max-width: 1280px; margin: 0 auto 14px; padding: 8px 14px;
+  background: var(--edge); border-radius: 4px;
+  font-size: 13px; width: calc(100% - 28px);
+}
+
+@media (max-width: 1100px) {
+  .layout { flex-wrap: wrap; }
+  .panel.right { width: 100%; }
+}
