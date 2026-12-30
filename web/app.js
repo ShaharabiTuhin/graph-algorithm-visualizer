@@ -42,7 +42,11 @@ const els = {
 function algorithm() {
   return document.querySelector('input[name="algo"]:checked').value;
 }
-function setStatus(text) { els.status.textContent = text; }
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setStatus(text, isError) {
+  els.status.textContent = text;
+  if (isError && !reducedMotion) { els.status.classList.remove("shake"); void els.status.offsetWidth; els.status.classList.add("shake"); }
+}
 function currentStep() {
   return stepIndex >= 0 && stepIndex < steps.length ? steps[stepIndex] : null;
 }
@@ -107,7 +111,7 @@ function refreshPanel(step) {
   const names = (ids) => ids.filter((i) => graph.nodes.has(i))
     .map((i) => graph.nodes.get(i).label).join(" -> ");
   els.frontier.textContent = step.frontier.length ? names(step.frontier) : "(empty)";
-  els.visited.textContent = step.visited.length ? names(step.visited) : "-";
+  els.visited.textContent = step.visited.length ? names(step.visited) + `  (${step.visited.length}/${graph.nodes.size})` : "-";
 }
 
 /* ---------------- mouse tools ---------------- */
@@ -222,12 +226,14 @@ function stepBack() {
 }
 function stopPlay() {
   playing = false;
+  document.getElementById("btn-play").textContent = "Play / Pause";
   if (timer) { clearTimeout(timer); timer = null; }
 }
 function togglePlay() {
   if (playing) { stopPlay(); return; }
   if (stepIndex >= steps.length - 1 && !prepare()) return;
   playing = true;
+  document.getElementById("btn-play").textContent = "Pause";
   (function tick() {
     if (!playing) return;
     if (stepIndex >= steps.length - 1) { stopPlay(); return; }
@@ -312,20 +318,21 @@ document.getElementById("btn-save").addEventListener("click", () => {
   a.download = "graph.json";
   a.click();
   URL.revokeObjectURL(a.href);
-  setStatus("Graph downloaded as graph.json.");
+  setStatus("\u2713 Graph downloaded as graph.json.");
 });
 
 document.getElementById("btn-open").addEventListener("click", () => els.file.click());
 els.file.addEventListener("change", () => {
   const file = els.file.files[0];
   if (!file) return;
+  if (file.size > 1024*1024) { setStatus("That file is larger than 1 MB - not a saved graph.", true); els.file.value=""; return; }
   file.text().then((text) => {
     try {
       graph = Graph.fromJSON(JSON.parse(text));
       startId = graph.nodes.keys().next().value ?? null;
       afterEdit(`Loaded ${file.name}.`);
     } catch (err) {
-      setStatus("Could not open that file - it is not a saved graph JSON.");
+      setStatus("Could not open that file - it is not a saved graph JSON.", true);
     }
   });
 });

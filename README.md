@@ -39,8 +39,6 @@ list: you draw it, you pick a start node, you press Play.
 
 ## Quick start — web version (recommended)
 
-Try the [live visualizer](https://shaharabituhin.github.io/graph-algorithm-visualizer/).
-
 Open `web/index.html` in any browser. That is the whole install:
 no server, no build step, no dependencies. It works offline, and it
 looks identical on macOS, Windows and Linux because the browser, not
@@ -155,4 +153,9 @@ with pytest · JSON serialisation · event-driven programming
 
 *Part of a six-project portfolio series, each project in a different
 stack and a different visual identity.*
-# graph-algorithm-visualizer
+
+## Changelog
+
+### 2026-12-30 — Reel bundle update
+
+Pop-in log entries, error shake on bad JSON, success checks, visited count (n/total), Play/Pause button state, tool press feedback, canvas aspect-ratio (no layout shift), reduced-motion support, 1MB JSON upload guard. Skipped: search/debounce/skeleton/lazy-load (no search, no images, instant local app), Redis/load balancer/circuit breaker/scaling/Brotli/CAPTCHA, confetti/glitch/magnetic (frequent-use tool).
